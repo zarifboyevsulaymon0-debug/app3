@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1a2e; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .converter { background: #16213e; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 350px; }
+        h2 { text-align: center; color: #4ecca3; margin-bottom: 20px; }
+        .group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; color: #95a5a6; }
+        input, select { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #0f3460; color: #fff; font-size: 16px; box-sizing: border-box; }
+        .result { background: #4ecca3; color: #1a1a2e; padding: 15px; border-radius: 8px; text-align: center; margin-top: 20px; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="converter">
+    <h2>Valyuta Kursi</h2>
+    
+    <div class="group">
+        <label>Miqdorni kiriting (UZS):</label>
+        <input type="number" id="amount" placeholder="Masalan: 100000" oninput="convert()">
+    </div>
+
+    <div class="group">
+        <label>Valyutani tanlang:</label>
+        <select id="currency" onchange="convert()">
+            <option value="12600">USD (AQSH Dollari)</option>
+            <option value="13500">EUR (Evro)</option>
+            <option value="140">RUB (Rossiya Rubli)</option>
+            <option value="400">TRY (Turk Lirasi)</option>
+        </select>
+    </div>
+
+    <div class="result" id="res">
+        0.00
+    </div>
+</div>
+
+<script>
+    function convert() {
+        const amount = document.getElementById('amount').value;
+        const rate = document.getElementById('currency').value;
+        const resultDisplay = document.getElementById('res');
+
+        if (amount > 0) {
+            const final = (amount / rate).toFixed(2);
+            // Tanlangan valyuta nomini olish
+            const select = document.getElementById('currency');
+            const text = select.options[select.selectedIndex].text.split(' ')[0];
+            
+            resultDisplay.innerText = final + " " + text;
+        } else {
+            resultDisplay.innerText = "0.00";
+        }
+    }
+</script>
+
+</body>
+</html>
